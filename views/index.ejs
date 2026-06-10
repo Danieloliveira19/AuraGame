@@ -1,0 +1,154 @@
+<%- include('partials/header') %>
+
+<div id="loginScreen">
+
+    <div class="auth-container">
+
+        <h1
+            class="logo"
+            style="font-size: 2.5rem; margin-bottom: 20px; text-align: center;"
+        >
+            Aura Game
+        </h1>
+
+        <!-- LOGIN -->
+        <div id="loginFields">
+
+            <form action="/auth/login" method="POST">
+
+                <h2>Acesse sua conta</h2>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="E-mail"
+                    required
+                >
+
+                <input
+                    type="password"
+                    name="senha"
+                    placeholder="Senha"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="btn btn-purple"
+                    style="width:100%; margin-top:10px;"
+                >
+                    Entrar
+                </button>
+
+                <p style="margin-top:15px; text-align:center;">
+
+                    Não tem conta?
+
+                    <a
+                        href="#"
+                        onclick="toggleAuth('register'); return false;"
+                        style="color:#8b5cf6;"
+                    >
+                        Cadastre-se
+                    </a>
+
+                </p>
+
+            </form>
+
+        </div>
+
+        <!-- CADASTRO -->
+        <div id="registerFields" class="hidden">
+
+            <form action="/auth/register" method="POST">
+
+                <h2>Cadastre-se</h2>
+
+                <input
+                    type="text"
+                    name="nome"
+                    placeholder="Nome Completo"
+                    required
+                >
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="E-mail"
+                    required
+                >
+
+                <input
+                    type="password"
+                    name="senha"
+                    placeholder="Senha"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="btn btn-purple"
+                    style="width:100%; margin-top:10px;"
+                >
+                    Criar Conta
+                </button>
+
+                <p style="margin-top:15px; text-align:center;">
+
+                    Já tem conta?
+
+                    <a
+                        href="#"
+                        onclick="toggleAuth('login'); return false;"
+                        style="color:#8b5cf6;"
+                    >
+                        Login
+                    </a>
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div
+    id="loginError"
+    class="<%= erroLogin ? '' : 'hidden' %>"
+    style="
+        position:fixed;
+        top:20px;
+        right:20px;
+        background:#ef4444;
+        color:white;
+        padding:15px 25px;
+        border-radius:10px;
+        z-index:9999;
+        font-weight:bold;
+    "
+>
+    <%= erroLogin || '' %>
+</div>
+<% if (erroLogin) { %>
+
+<script>
+
+setTimeout(() => {
+
+    document
+        .getElementById("loginError")
+        .classList.add("hidden");
+
+}, 3000);
+
+</script>
+
+<% } %>
+
+<script src="/js/script.js"></script>
+
+<%- include('partials/footer') %>

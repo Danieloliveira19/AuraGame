@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+<h1 style="color:red">
+ARQUIVO LOGIN.EJS
+</h1>
+
+<h1>Login</h1>
+
+<form action="/auth/login" method="POST">
+    <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        required
+    >
+
+    <input
+        type="password"
+        name="senha"
+        placeholder="Senha"
+        required
+    >
+
+    <button type="submit">
+        Entrar
+    </button>
+</form>
+
+<%- include('../partials/footer') %>

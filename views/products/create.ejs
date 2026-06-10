@@ -1,0 +1,113 @@
+<%- include('../partials/header') %>
+
+    <div
+    style="
+        min-height: 80vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    "
+>
+
+    <h1 style="margin-bottom:20px;">
+        Cadastrar Produto
+    </h1>
+
+    <form
+        action="/products/create"
+        method="POST"
+        class="auth-container"
+        style="max-width:700px;"
+    >
+
+        <input
+            type="text"
+            name="nome"
+            placeholder="Nome"
+            required
+        >
+
+        <input
+            type="number"
+            step="0.01"
+            name="preco"
+            placeholder="Preço"
+            required
+        >
+
+        <input
+        type="text"
+        name="vendedor"
+        placeholder="Nome do vendedor"
+        required
+        >
+
+        <input
+            type="text"
+            name="tempoUso"
+            placeholder="Tempo de uso"
+            required
+        >
+
+        <input
+            type="text"
+            name="categoria"
+            placeholder="Categoria"
+            required
+        >
+
+        <textarea
+            name="descricao"
+            placeholder="Descrição"
+            required
+            style="
+                width:100%;
+                padding:12px;
+                margin:10px 0;
+                border-radius:8px;
+                background:#0f172a;
+                color:white;
+            "
+        ></textarea>
+
+        <input
+            type="text"
+            name="imagem"
+            placeholder="URL da imagem"
+            required
+        >
+
+        <button
+            type="submit"
+            class="btn btn-green"
+            style="width:100%;"
+        >
+            Salvar Produto
+        </button>
+
+    </form>
+
+    </div>
+
+</div>
+<div
+    id="productSuccess"
+    class="hidden"
+    style="
+        position:fixed;
+        top:20px;
+        right:20px;
+        background:#22c55e;
+        color:white;
+        padding:15px 25px;
+        border-radius:10px;
+        z-index:9999;
+        font-weight:bold;
+    "
+>
+    o!
+</div>
+<script src="/js/script.js"></script>
+
+<%- include('../partials/footer') %>

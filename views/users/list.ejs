@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<h1>Usuários</h1>
+
+<a href="/users/create">
+    Novo Usuário
+</a>
+
+<hr>
+
+<% users.forEach(user => { %>
+
+    <div>
+
+        <h3><%= user.nome %></h3>
+
+        <p>Email: <%= user.email %></p>
+
+        <a href="/users/edit/<%= user.id %>">
+            Editar
+        </a>
+
+        <form
+            action="/users/delete/<%= user.id %>"
+            method="POST"
+            style="display:inline;"
+        >
+            <button type="submit">
+                Excluir
+            </button>
+        </form>
+
+    </div>
+
+    <hr>
+
+<% }) %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,63 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<h1>Editar Produto</h1>
+
+<form action="/products/edit/<%= product.id %>" method="POST">
+
+    <input
+        type="text"
+        name="nome"
+        value="<%= product.nome %>"
+        required
+    >
+
+    <input
+        type="number"
+        step="0.01"
+        name="preco"
+        value="<%= product.preco %>"
+        required
+    >
+
+    <input
+    type="text"
+    name="vendedor"
+    value="<%= product.vendedor %>"
+    placeholder="Vendedor"
+    required
+    >
+
+    <input
+        type="text"
+        name="tempoUso"
+        value="<%= product.tempoUso %>"
+        required
+    >
+
+    <input
+        type="text"
+        name="categoria"
+        value="<%= product.categoria %>"
+        required
+    >
+
+    <textarea
+        name="descricao"
+        required
+    ><%= product.descricao %></textarea>
+
+    <input
+        type="text"
+        name="imagem"
+        value="<%= product.imagem %>"
+        required
+    >
+
+    <button type="submit">
+        Atualizar
+    </button>
+
+</form>
+
+<%- include('../partials/footer') %>

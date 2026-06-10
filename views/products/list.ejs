@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<h1>Produtos</h1>
+
+<a href="/products/create">
+    Novo Produto
+</a>
+
+<hr>
+
+<% products.forEach(product => { %>
+
+    <div>
+
+        <h3><%= product.nome %></h3>
+
+        <p>Preço: R$ <%= product.preco %></p>
+
+        <p>Categoria: <%= product.categoria %></p>
+
+        <a href="/products/edit/<%= product.id %>">
+        Editar
+    </a>
+
+    <form
+    action="/products/delete/<%= product.id %>"
+    method="POST"
+    style="display:inline;"
+>
+    <button type="submit">
+        Excluir
+    </button>
+</form>
+
+    </div>
+
+    <hr>
+
+<% }) %>
+
+<%- include('../partials/footer') %>

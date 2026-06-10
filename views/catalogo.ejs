@@ -1,0 +1,282 @@
+<%- include('partials/header') %>
+
+<header>
+    <div class="logo">Aura Game</div>
+
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="O que você procura hoje?">
+
+        <select id="categoryFilter">
+            <option value="">Todas as categorias</option>
+            <option value="Placas de vídeo">Placas de vídeo</option>
+            <option value="Processadores">Processadores</option>
+            <option value="Consoles">Consoles</option>
+            <option value="Periféricos">Periféricos</option>
+            <option value="Jogos">Jogos</option>
+            <option value="Memória RAM">Memória RAM</option>
+        </select>
+    </div>
+
+    <div class="nav-actions">
+        <span>
+        Olá, <%= usuario.nome %>
+        </span>
+
+        <button class="btn btn-green" id="sellButton">
+            Anunciar
+        </button>
+
+        <button class="btn btn-purple" id="cartButton">
+            Carrinho (0)
+        </button>
+
+        <button class="btn btn-red" id="logoutButton">
+            Sair
+        </button>
+    </div>
+</header>
+
+<main class="container">
+
+    <section>
+
+        <h2>Destaques Aura</h2>
+
+        <div class="carousel-container">
+
+            <button
+                class="carousel-btn prev"
+                onclick="moveCarousel(-1)"
+            >
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div id="carouselSlides"></div>
+
+            <button
+                class="carousel-btn next"
+                onclick="moveCarousel(1)"
+            >
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+    </section>
+
+    <section style="margin-top:40px;">
+
+        <h2>Vitrine de Produtos</h2>
+
+        <div
+            id="productsGrid"
+            class="products-grid"
+        ></div>
+
+    </section>
+
+</main>
+
+<div id="productModal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <span
+            class="close-btn"
+            onclick="closeModal('productModal')"
+        >
+            &times;
+        </span>
+
+        <div class="modal-flex">
+
+            <img id="modalImage">
+
+            <div class="modal-info">
+
+                <h2 id="modalName"></h2>
+
+                <p
+                    id="modalPrice"
+                    class="product-price"
+                ></p>
+
+                <div
+                    id="modalDetails"
+                    class="info-box"
+                ></div>
+
+            </div>
+
+        </div>
+
+        <button
+            id="addToCartButton"
+            class="btn btn-purple"
+            style="width:100%; margin-top:20px;"
+        >
+            Adicionar ao Carrinho
+        </button>
+
+    </div>
+
+</div>
+
+<div id="cartModal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <span
+            class="close-btn"
+            onclick="closeModal('cartModal')"
+        >
+            &times;
+        </span>
+
+        <h2>Meu Carrinho</h2>
+
+        <div id="cartItems"></div>
+
+        <hr style="margin:20px 0;">
+
+        <h3 id="cartTotal">
+            Total: R$ 0,00
+        </h3>
+
+        <div style="margin-top:20px;">
+
+            <label>Método de Pagamento</label>
+
+            <select id="paymentMethod">
+
+                <option value="">
+                    Selecione
+                </option>
+
+                <option value="pix">
+                    PIX (10% OFF)
+                </option>
+
+                <option value="debito">
+                    Cartão de Débito
+                </option>
+
+                <option value="credito">
+                    Cartão de Crédito
+                </option>
+
+            </select>
+
+        </div>
+
+        <div
+            id="paymentFields"
+            class="hidden"
+            style="margin-top:20px;"
+        ></div>
+
+        <button
+            id="finishPurchase"
+            class="btn btn-green"
+            style="width:100%; margin-top:20px;"
+        >
+            Finalizar Compra
+        </button>
+
+    </div>
+
+</div>
+<div
+    id="purchaseSuccess"
+    class="hidden"
+    style="
+        position:fixed;
+        top:20px;
+        right:20px;
+        background:#22c55e;
+        color:white;
+        padding:15px 25px;
+        border-radius:10px;
+        z-index:9999;
+        font-weight:bold;
+    "
+>
+    ✓ Compra realizada com sucesso!
+</div>
+<div
+    id="purchaseError"
+    class="hidden"
+    style="
+        position:fixed;
+        top:20px;
+        right:20px;
+        background:#ef4444;
+        color:white;
+        padding:15px 25px;
+        border-radius:10px;
+        z-index:9999;
+        font-weight:bold;
+    "
+>
+</div>
+
+<script>
+
+const sucesso =
+    "<%= sucesso || '' %>";
+
+if (sucesso === "produto") {
+
+    const msg =
+        document.getElementById(
+            "purchaseSuccess"
+        );
+
+        <div
+    id="productSuccess"
+    class="hidden"
+    style="
+        position:fixed;
+        top:20px;
+        right:20px;
+        background:#22c55e;
+        color:white;
+        padding:15px 25px;
+        border-radius:10px;
+        z-index:9999;
+        font-weight:bold;
+    "
+>
+    ✓ Produto adicionado ao catálogo!
+</div>
+        
+if (sucesso === "produto") {
+
+    const msg =
+        document.getElementById(
+            "productSuccess"
+        );
+
+    msg.classList.remove(
+        "hidden"
+    );
+
+    setTimeout(() => {
+
+        msg.classList.add(
+            "hidden"
+        );
+
+    }, 3000);
+}
+
+</script>
+
+<script>
+    const products =
+        <%- JSON.stringify(products) %>;
+</script>
+
+<script src="/js/script.js"></script>
+
+<%- include('partials/footer') %>
